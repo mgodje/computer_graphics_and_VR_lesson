@@ -26,6 +26,7 @@ export function loadModel(
         (gltf) => {
 
             const model = gltf.scene;
+            model.rotation.y += Math.PI; // house facing us
 
 
             /**

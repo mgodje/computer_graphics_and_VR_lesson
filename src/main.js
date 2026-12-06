@@ -263,19 +263,42 @@ sphere.receiveShadow = true;
 // Add the sphere to the scene
 scene.add(sphere);
 
-
 /**
  * 9. WE DO ACTIVITY
  *
- * Create a new object with the class.
- *
- * Students will define its geometry, material,
- * mesh, position, and shadow properties.
+ * Create a new object using geometry,
+ * material, mesh, and transformations.
  */
 
-// Add the new object here!
+// // Create the shape of the cube
+// const cubeGeometry = new THREE.BoxGeometry(
+//     1, // Width
+//     1, // Height
+//     1  // Depth
+// );
 
+// // Define the appearance of the cube
+// const cubeMaterial = new THREE.MeshStandardMaterial({
+//     color: 0xff8800,
+//     roughness: 0.4,
+//     metalness: 0.1
+// });
 
+// // Combine the geometry and material
+// const cube = new THREE.Mesh(
+//     cubeGeometry,
+//     cubeMaterial
+// );
+
+// // Position the cube in the sky
+// cube.position.set(2, 2.5, 0);
+
+// // Allow the cube to cast and receive shadows
+// cube.castShadow = true;
+// cube.receiveShadow = true;
+
+// // Add the cube to the scene
+// scene.add(cube);
 
 
 /**
@@ -321,20 +344,27 @@ function animate(time) {
     previousTime = time;
     elapsedTime += deltaTime;
 
-
     // Animate the sphere by changing its Y position
     sphere.position.y =
         0.5 + Math.abs(Math.sin(elapsedTime * 2)) * 1.5;
 
-
     /**
      * YOU DO ACTIVITY
      *
-     * Animate your new object here!
+     * Animate the cube so that it sways
+     * back and forth in the sky.
      */
 
+    //     // Sway from left to right
+    // cube.position.x =
+    //     2 + Math.sin(elapsedTime * 2) * 1.5;
 
+    // // Rock from side to side
+    // cube.rotation.z =
+    //     Math.sin(elapsedTime * 2) * 0.25;
 
+    // // Slowly rotate around the vertical axis
+    // cube.rotation.y = elapsedTime * 0.5;
 
     // Update VR movement or desktop camera controls
     if (renderer.xr.isPresenting) {
