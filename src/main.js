@@ -6,7 +6,6 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { setupVR } from "./vr.js";
 import { loadModel } from "./model.js";
 
-
 /**
  * 1. SCENE
  *
@@ -18,7 +17,6 @@ const scene = new THREE.Scene();
 
 // Set the background color of the environment
 scene.background = new THREE.Color(0xb9d9f2);
-
 
 /**
  * 2. CAMERA
@@ -37,7 +35,6 @@ const camera = new THREE.PerspectiveCamera(
 camera.position.set(5, 3, 7);
 
 scene.add(camera);
-
 
 /**
  * 3. RENDERER
@@ -62,7 +59,6 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-
 /**
  * 4. CAMERA CONTROLS
  *
@@ -79,15 +75,6 @@ controls.enableDamping = true;
 controls.maxPolarAngle = Math.PI / 2;
 
 controls.update();
-
-
-/**
- * 5. FLOOR
- *
- * Geometry defines the shape of an object.
- * Material defines the appearance of an object.
- * A mesh combines geometry and material.
- */
 
 /**
  * 5. FLOOR
@@ -147,13 +134,6 @@ floor.receiveShadow = true;
 // Add the floor to the scene
 scene.add(floor);
 
-
-/**
- * 6. GRID
- *
- * The grid helps visualize the 3D coordinate system.
- */
-
 /**
  * 6. GRID AND AXES
  *
@@ -182,7 +162,6 @@ axes.visible = false;
 
 scene.add(axes);
 
-
 /**
  * 7. LIGHTING
  *
@@ -197,7 +176,6 @@ const ambientLight = new THREE.AmbientLight(
 );
 
 scene.add(ambientLight);
-
 
 // Directional lighting
 const directionalLight = new THREE.DirectionalLight(
@@ -225,7 +203,6 @@ directionalLight.shadow.camera.far = 30;
 directionalLight.shadow.normalBias = 0.02;
 
 scene.add(directionalLight);
-
 
 /**
  * 8. SPHERE
@@ -270,35 +247,35 @@ scene.add(sphere);
  * material, mesh, and transformations.
  */
 
-// // Create the shape of the cube
-// const cubeGeometry = new THREE.BoxGeometry(
-//     1, // Width
-//     1, // Height
-//     1  // Depth
-// );
+// Create the shape of the cube
+const cubeGeometry = new THREE.BoxGeometry(
+    2, // Width
+    3, // Height
+    1  // Depth
+);
 
-// // Define the appearance of the cube
-// const cubeMaterial = new THREE.MeshStandardMaterial({
-//     color: 0xff8800,
-//     roughness: 0.4,
-//     metalness: 0.1
-// });
+// Define the appearance of the cube
+const cubeMaterial = new THREE.MeshStandardMaterial({
+    color: 0xDA70D6,
+    roughness: 0.5,
+    metalness: 0.95
+});
 
-// // Combine the geometry and material
-// const cube = new THREE.Mesh(
-//     cubeGeometry,
-//     cubeMaterial
-// );
+// Combine the geometry and material
+const cube = new THREE.Mesh(
+    cubeGeometry,
+    cubeMaterial
+);
 
-// // Position the cube in the sky
-// cube.position.set(2, 2.5, 0);
+// Position the cube in the sky
+cube.position.set(2, 2.5, 0);
 
-// // Allow the cube to cast and receive shadows
-// cube.castShadow = true;
-// cube.receiveShadow = true;
+// Allow the cube to cast and receive shadows
+cube.castShadow = true;
+cube.receiveShadow = true;
 
-// // Add the cube to the scene
-// scene.add(cube);
+// Add the cube to the scene
+scene.add(cube);
 
 
 /**
@@ -318,7 +295,7 @@ loadModel(
 /**
  * 11. VIRTUAL REALITY
  *
- * Initialize WebXR and Meta Quest controller movement.
+ * Initialize WebXR and Meta Quest 3 controller movement.
  */
 
 const vr = setupVR(renderer, camera, scene, controls);
@@ -335,7 +312,6 @@ let previousTime = null;
 let elapsedTime = 0;
 
 function animate(time) {
-
     // Calculate time in seconds between frames
     const deltaTime = previousTime === null
         ? 0
@@ -345,26 +321,46 @@ function animate(time) {
     elapsedTime += deltaTime;
 
     // Animate the sphere by changing its Y position
+    /*
+    position.y = vertical
+    0.5 - starting height so it won't touch the ground
+    math.abs - ensures the sphere doesn't go below the starting height
+    math.sin - creates a smooth up and down motion
+    elapsedTime * 2 - controls the speed of the animation
+    1.5 - peak height of the bounce
+    */
     sphere.position.y =
         0.5 + Math.abs(Math.sin(elapsedTime * 2)) * 1.5;
 
     /**
      * YOU DO ACTIVITY
      *
-     * Animate the cube so that it sways
-     * back and forth in the sky.
+     * Animate the cube so that it...
+     * 
+     * Sways back and forth horizontally in the sky.
+     * 
+     * OR
+     * 
+     * Rock from side to side 
+     * 
+     * OR
+     * 
+     * Slowly rotate around the vertical axis
+     * 
+     * OR 
+     * 
+     * Combine all three of the above animations!
      */
 
-    //     // Sway from left to right
-    // cube.position.x =
-    //     2 + Math.sin(elapsedTime * 2) * 1.5;
+    cube.position.x =
+        2 + Math.sin(elapsedTime * 2) * 1.5;
 
-    // // Rock from side to side
-    // cube.rotation.z =
-    //     Math.sin(elapsedTime * 2) * 0.25;
+    // Rock from side to side
+    cube.rotation.z =
+        Math.sin(elapsedTime * 2) * 0.25;
 
-    // // Slowly rotate around the vertical axis
-    // cube.rotation.y = elapsedTime * 0.5;
+    // Slowly rotate around the vertical axis
+    cube.rotation.y = elapsedTime * 0.5;
 
     // Update VR movement or desktop camera controls
     if (renderer.xr.isPresenting) {
@@ -378,7 +374,6 @@ function animate(time) {
 }
 
 // Start the animation loop
-// setAnimationLoop supports both desktop and VR
 renderer.setAnimationLoop(animate);
 
 
@@ -405,3 +400,15 @@ window.addEventListener("resize", () => {
         Math.min(window.devicePixelRatio, 2)
     );
 });
+
+// NOTES:
+ //     // Sway from left to right
+    // cube.position.x =
+    //     2 + Math.sin(elapsedTime * 2) * 1.5;
+
+    // // Rock from side to side
+    // cube.rotation.z =
+    //     Math.sin(elapsedTime * 2) * 0.25;
+
+    // // Slowly rotate around the vertical axis
+    // cube.rotation.y = elapsedTime * 0.5;
